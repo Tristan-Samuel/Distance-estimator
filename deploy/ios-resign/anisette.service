@@ -1,0 +1,18 @@
+[Unit]
+Description=Local anisette for Distance resign
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=distance-anisette
+Group=distance-anisette
+Environment=RUNTIME_DIRECTORY=/var/lib/distance-resign/anisette
+WorkingDirectory=/var/lib/distance-resign/anisette
+ExecStart=/usr/local/lib/distance-resign/anisette-v3-server --host 127.0.0.1 --port 6969 --adi-path /var/lib/distance-resign/anisette
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

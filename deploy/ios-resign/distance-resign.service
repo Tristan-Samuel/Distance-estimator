@@ -1,0 +1,13 @@
+[Unit]
+Description=Re-sign Distance onto the paired iPhone
+After=network-online.target netmuxd.service
+Wants=netmuxd.service
+
+[Service]
+Type=oneshot
+Environment=ALTSERVER_ANISETTE_SERVER=https://new.ani.sidestore.io
+Environment=ALTSERVER_ANISETTE_PROTOCOL=v3
+Environment=XDG_CONFIG_HOME=/var/lib/distance-resign
+EnvironmentFile=-/etc/distance-resign.env
+ExecStart=/usr/bin/python3 /usr/local/lib/distance-resign/resign.py
+Nice=10

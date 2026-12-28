@@ -1,0 +1,514 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0A6D922446AF6FDF65C7E56F /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A292369A450A026EC271729A /* AppModel.swift */; };
+		1AFB16348C3CD4D25AE4FC68 /* SyncClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4F5AC14D26331B68F8C0759 /* SyncClient.swift */; };
+		23009841791E7321B1DE5D27 /* AppUpdateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71519585A22DCD60DF68B41B /* AppUpdateTests.swift */; };
+		431A4AE40F3450FB7A38A02B /* CameraSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 096A70EF26A02F6EAC7C1E46 /* CameraSession.swift */; };
+		6FBE144978C824BC04877636 /* LocalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1DFD2A2FFF61DCAF162B65 /* LocalStore.swift */; };
+		739FAC14B00F789780416B9E /* DistanceEstimatorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F5472669233D852A645436B /* DistanceEstimatorApp.swift */; };
+		74672EA3EDB53B5AD06DBA2A /* MotionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B05583F07348022835386238 /* MotionService.swift */; };
+		8399FBE47F12487294873327 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78EFD42764BBE8CC57774412 /* RootView.swift */; };
+		A141B7E774005E59CA73C684 /* Sheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC51BC0E4943F7F0BBE765B5 /* Sheets.swift */; };
+		A71EFDAA4DD441005B2A019B /* DistanceGeometry in Frameworks */ = {isa = PBXBuildFile; productRef = 97BA9C77530ED4A6E7732FB5 /* DistanceGeometry */; };
+		B0C475C1A949E9ECF93FC926 /* DistanceGeometry in Frameworks */ = {isa = PBXBuildFile; productRef = 05B54371ABE9B1C69A0BC945 /* DistanceGeometry */; };
+		C7369F871B5259953E0BB192 /* Records.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35C45C6CEE98B0222B36895B /* Records.swift */; };
+		D06866062CA0EF992E15E051 /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = C282AED0C7C7B33C9A766AC8 /* CameraPreview.swift */; };
+		DBD1784E4598C1E68E4B3AD1 /* AppUpdateClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7C59055764B71017078D6AC /* AppUpdateClient.swift */; };
+		E7F14F7F86D151B6B49660C7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 21F6E8C6C9A562D59210ECBB /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		70391089AB16EEE05B438FB9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A7DA4A94BD8B2C6C6281D0E0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D405C3E69BC7E6E487B054DE;
+			remoteInfo = DistanceEstimator;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		096A70EF26A02F6EAC7C1E46 /* CameraSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraSession.swift; sourceTree = "<group>"; };
+		21F6E8C6C9A562D59210ECBB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		35C45C6CEE98B0222B36895B /* Records.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Records.swift; sourceTree = "<group>"; };
+		389215040F28A209C1B7F7DB /* DistanceGeometry */ = {isa = PBXFileReference; lastKnownFileType = folder; name = DistanceGeometry; path = Packages/DistanceGeometry; sourceTree = SOURCE_ROOT; };
+		3F5472669233D852A645436B /* DistanceEstimatorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DistanceEstimatorApp.swift; sourceTree = "<group>"; };
+		71519585A22DCD60DF68B41B /* AppUpdateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdateTests.swift; sourceTree = "<group>"; };
+		78EFD42764BBE8CC57774412 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		8A1DFD2A2FFF61DCAF162B65 /* LocalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalStore.swift; sourceTree = "<group>"; };
+		A292369A450A026EC271729A /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		B05583F07348022835386238 /* MotionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionService.swift; sourceTree = "<group>"; };
+		B4F5AC14D26331B68F8C0759 /* SyncClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncClient.swift; sourceTree = "<group>"; };
+		B786D97C52FC58AE9922F415 /* DistanceEstimatorTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DistanceEstimatorTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C282AED0C7C7B33C9A766AC8 /* CameraPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreview.swift; sourceTree = "<group>"; };
+		C7C59055764B71017078D6AC /* AppUpdateClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdateClient.swift; sourceTree = "<group>"; };
+		CC51BC0E4943F7F0BBE765B5 /* Sheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sheets.swift; sourceTree = "<group>"; };
+		DDC452F2D204CBB1CD0143E8 /* DistanceEstimator.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DistanceEstimator.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		18F34AF14D3B333082F7B182 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0C475C1A949E9ECF93FC926 /* DistanceGeometry in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		23651015C7358F58862E4B04 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A71EFDAA4DD441005B2A019B /* DistanceGeometry in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1D70BDA21D54697FA428CD1C /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				389215040F28A209C1B7F7DB /* DistanceGeometry */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		31DB3395943855ECE5F20EA6 = {
+			isa = PBXGroup;
+			children = (
+				58E52615D201868CA086B8DE /* DistanceEstimator */,
+				CD463F6187056B296111A64E /* DistanceEstimatorTests */,
+				1D70BDA21D54697FA428CD1C /* Packages */,
+				DB0FA6AA2542FDDDC97AB037 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		58E52615D201868CA086B8DE /* DistanceEstimator */ = {
+			isa = PBXGroup;
+			children = (
+				A292369A450A026EC271729A /* AppModel.swift */,
+				C7C59055764B71017078D6AC /* AppUpdateClient.swift */,
+				21F6E8C6C9A562D59210ECBB /* Assets.xcassets */,
+				C282AED0C7C7B33C9A766AC8 /* CameraPreview.swift */,
+				096A70EF26A02F6EAC7C1E46 /* CameraSession.swift */,
+				3F5472669233D852A645436B /* DistanceEstimatorApp.swift */,
+				8A1DFD2A2FFF61DCAF162B65 /* LocalStore.swift */,
+				B05583F07348022835386238 /* MotionService.swift */,
+				35C45C6CEE98B0222B36895B /* Records.swift */,
+				78EFD42764BBE8CC57774412 /* RootView.swift */,
+				CC51BC0E4943F7F0BBE765B5 /* Sheets.swift */,
+				B4F5AC14D26331B68F8C0759 /* SyncClient.swift */,
+			);
+			path = DistanceEstimator;
+			sourceTree = "<group>";
+		};
+		CD463F6187056B296111A64E /* DistanceEstimatorTests */ = {
+			isa = PBXGroup;
+			children = (
+				71519585A22DCD60DF68B41B /* AppUpdateTests.swift */,
+			);
+			path = DistanceEstimatorTests;
+			sourceTree = "<group>";
+		};
+		DB0FA6AA2542FDDDC97AB037 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DDC452F2D204CBB1CD0143E8 /* DistanceEstimator.app */,
+				B786D97C52FC58AE9922F415 /* DistanceEstimatorTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A53DBA128975CE60F00EF579 /* DistanceEstimatorTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DAFEC727241AE149F338C3FB /* Build configuration list for PBXNativeTarget "DistanceEstimatorTests" */;
+			buildPhases = (
+				5FBF112497781229F0A2E186 /* Sources */,
+				18F34AF14D3B333082F7B182 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				24771E323615CD418D93BB76 /* PBXTargetDependency */,
+			);
+			name = DistanceEstimatorTests;
+			packageProductDependencies = (
+				05B54371ABE9B1C69A0BC945 /* DistanceGeometry */,
+			);
+			productName = DistanceEstimatorTests;
+			productReference = B786D97C52FC58AE9922F415 /* DistanceEstimatorTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		D405C3E69BC7E6E487B054DE /* DistanceEstimator */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CE0D2E4870F0F0089F337970 /* Build configuration list for PBXNativeTarget "DistanceEstimator" */;
+			buildPhases = (
+				FCAC532C140685442D94C274 /* Sources */,
+				CC1EEF4F703C7345FA6579D3 /* Resources */,
+				23651015C7358F58862E4B04 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DistanceEstimator;
+			packageProductDependencies = (
+				97BA9C77530ED4A6E7732FB5 /* DistanceGeometry */,
+			);
+			productName = DistanceEstimator;
+			productReference = DDC452F2D204CBB1CD0143E8 /* DistanceEstimator.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A7DA4A94BD8B2C6C6281D0E0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					D405C3E69BC7E6E487B054DE = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = F2F30F7B70CFB7F09504A29F /* Build configuration list for PBXProject "DistanceEstimator" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 31DB3395943855ECE5F20EA6;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				198907B90C239964152D717D /* XCLocalSwiftPackageReference "Packages/DistanceGeometry" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DB0FA6AA2542FDDDC97AB037 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D405C3E69BC7E6E487B054DE /* DistanceEstimator */,
+				A53DBA128975CE60F00EF579 /* DistanceEstimatorTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CC1EEF4F703C7345FA6579D3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E7F14F7F86D151B6B49660C7 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5FBF112497781229F0A2E186 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				23009841791E7321B1DE5D27 /* AppUpdateTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FCAC532C140685442D94C274 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0A6D922446AF6FDF65C7E56F /* AppModel.swift in Sources */,
+				DBD1784E4598C1E68E4B3AD1 /* AppUpdateClient.swift in Sources */,
+				D06866062CA0EF992E15E051 /* CameraPreview.swift in Sources */,
+				431A4AE40F3450FB7A38A02B /* CameraSession.swift in Sources */,
+				739FAC14B00F789780416B9E /* DistanceEstimatorApp.swift in Sources */,
+				6FBE144978C824BC04877636 /* LocalStore.swift in Sources */,
+				74672EA3EDB53B5AD06DBA2A /* MotionService.swift in Sources */,
+				C7369F871B5259953E0BB192 /* Records.swift in Sources */,
+				8399FBE47F12487294873327 /* RootView.swift in Sources */,
+				A141B7E774005E59CA73C684 /* Sheets.swift in Sources */,
+				1AFB16348C3CD4D25AE4FC68 /* SyncClient.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		24771E323615CD418D93BB76 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D405C3E69BC7E6E487B054DE /* DistanceEstimator */;
+			targetProxy = 70391089AB16EEE05B438FB9 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		005A38DBFD763F8A6DF4FDC4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tristansamuel.distance.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DistanceEstimator.app/DistanceEstimator";
+			};
+			name = Release;
+		};
+		183881FCC6E5783F08706D4C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DistanceEstimator/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tristansamuel.distance;
+				PRODUCT_NAME = DistanceEstimator;
+				SDKROOT = iphoneos;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7F770AB3C5AABF4615E63D18 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tristansamuel.distance.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DistanceEstimator.app/DistanceEstimator";
+			};
+			name = Debug;
+		};
+		887E798FB746BF599FCB3ADD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DistanceEstimator/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tristansamuel.distance;
+				PRODUCT_NAME = DistanceEstimator;
+				SDKROOT = iphoneos;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E2ADDFA2309CE31D1F41C135 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		F94DBD4F920EF4CA8ED5DE51 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CE0D2E4870F0F0089F337970 /* Build configuration list for PBXNativeTarget "DistanceEstimator" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				183881FCC6E5783F08706D4C /* Debug */,
+				887E798FB746BF599FCB3ADD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DAFEC727241AE149F338C3FB /* Build configuration list for PBXNativeTarget "DistanceEstimatorTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7F770AB3C5AABF4615E63D18 /* Debug */,
+				005A38DBFD763F8A6DF4FDC4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F2F30F7B70CFB7F09504A29F /* Build configuration list for PBXProject "DistanceEstimator" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F94DBD4F920EF4CA8ED5DE51 /* Debug */,
+				E2ADDFA2309CE31D1F41C135 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		198907B90C239964152D717D /* XCLocalSwiftPackageReference "Packages/DistanceGeometry" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/DistanceGeometry;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		05B54371ABE9B1C69A0BC945 /* DistanceGeometry */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DistanceGeometry;
+		};
+		97BA9C77530ED4A6E7732FB5 /* DistanceGeometry */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DistanceGeometry;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A7DA4A94BD8B2C6C6281D0E0 /* Project object */;
+}

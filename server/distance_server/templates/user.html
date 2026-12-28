@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Distance · {{ user.email }}{% endblock %}
+{% block content %}
+<p class="eyebrow">{% if current_user.id == user.id %}MY MEASUREMENTS{% else %}USER{% endif %}</p>
+<h1>{{ user.name or user.email }}</h1>
+<p class="muted">{{ user.email }} · last sync {{ user.last_sync_at or "—" }}</p>
+
+<section class="stats">
+  <div class="card"><p class="muted small">Measurements</p><p class="big">{{ measurements|length }}</p></div>
+  <div class="card"><p class="muted small">Calibrations</p><p class="big">{{ calibrations|length }}</p></div>
+</section>
+
+<h2>Measurements</h2>
+<div class="card flush">
+  <table>
+    <thead><tr><th>When</th><th class="num">Distance</th><th class="num">±</th><th>Intrinsics</th></tr></thead>
+    <tbody>
+      {% for item in measurements %}
+      <tr>
+        <td>{{ item.updatedAt }}</td>
+        <td class="num">{{ '%.2f'|format(item.distanceMeters) }} m</td>
+        <td class="num">{{ '%.2f'|format(item.uncertaintyMeters) }} m</td>
+        <td>{{ item.intrinsicsSource }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4" class="muted">None yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2>Event log</h2>
+<div class="card flush">
+  <table>
+    <thead><tr><th>When</th><th>Event</th></tr></thead>
+    <tbody>
+      {% for item in logs %}
+      <tr><td>{{ item.updatedAt }}</td><td>{{ item.message }}</td></tr>
+      {% else %}
+      <tr><td colspan="2" class="muted">None yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2>Devices</h2>
+<div class="card flush">
+  <table>
+    <thead><tr><th>Device</th><th>Last used</th><th></th></tr></thead>
+    <tbody>
+      {% for device in devices %}
+      <tr>
+        <td>{{ device.label }}{% if device.revoked_at %} <span class="pill warn">revoked</span>{% endif %}</td>
+        <td>{{ device.last_used_at or device.created_at }}</td>
+        <td>
+          {% if not device.revoked_at %}
+          <form method="post" action="{{ url_for('revoke_device', user_id=user.id, device_id=device.id) }}">
+            <button class="link warn">Revoke</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
