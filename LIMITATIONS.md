@@ -39,4 +39,4 @@ Calibration mode solves a focal length from a known height and a taped distance.
 
 ## Field checks
 
-The geometry tests recover tape distances from synthetic projections of measured setups: a 2.032 m door at 3 m and 6 m, letter paper at 1.2 m, a meter stick at 2.5 m, and a refrigerator at 4.5 m. A live check still needs a tape on the phone that will be used.
+The geometry tests recover tape distances from synthetic projections of measured setups: a 2.032 m door at 3 m and 6 m, letter paper at 1.2 m, a meter stick at 2.5 m, and a refrigerator at 4.5 m. A live check still needs a tape on the phone that will be used. The procedure is in [deploy/ios-resign/SETUP.md](deploy/ios-resign/SETUP.md).

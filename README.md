@@ -18,6 +18,8 @@ open DistanceEstimator.xcodeproj
 
 On the iPhone: enter the object height, allow Camera and Motion, then drag the yellow markers. Settings switches meters and feet, signs in, and runs **Update now**.
 
+Distance is already on the paired iPhone as `com.tristansamuel.distance`. Open the **Distance** icon, allow Camera and Motion, tap **Set height**, and drag the markers. Cable install, first measurement, and the live tape check are in [deploy/ios-resign/SETUP.md](deploy/ios-resign/SETUP.md).
+
 ## What it does
 
 - Live camera estimate with draggable markers and an uncertainty band.
