@@ -38,7 +38,7 @@ Same path as Momentum. The Mac builds a signed IPA. The Pi re-signs and installs
 bash scripts/setup-resign.sh
 ```
 
-The phone has to be unlocked on the home Wi-Fi. Details: [deploy/ios-resign/SETUP.md](deploy/ios-resign/SETUP.md).
+The phone has to be unlocked on the home Wi-Fi. **Update now** only reaches the Pi. The install starts after `bash scripts/setup-resign.sh` has stored the IPA and the Apple ID. Details: [deploy/ios-resign/SETUP.md](deploy/ios-resign/SETUP.md).
 
 ## Server
 

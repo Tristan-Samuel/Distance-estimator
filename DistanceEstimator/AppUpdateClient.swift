@@ -59,6 +59,8 @@ final class AppUpdateClient {
             return "Installing. Keep the phone unlocked. Distance closes when the new version is ready."
         }
         if status.action == "failed" { return status.reason.isEmpty ? "The install failed." : status.reason }
+        if status.action == "wait" { return status.reason.isEmpty ? "Waiting for the phone." : status.reason }
+        if status.action == "requested" { return "The Pi has the request. Waiting for the install." }
         return status.reason
     }
 

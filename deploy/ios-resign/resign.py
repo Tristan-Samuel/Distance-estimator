@@ -877,7 +877,9 @@ def main(argv: list[str] | None = None) -> int:
     settings = settings_from_env()
     now = datetime.now(timezone.utc)
     if not settings.configured:
-        print("distance-resign: set APPLE_ID, APPLE_PASSWORD, and DEVICE_UDID in /etc/distance-resign.env")
+        reason = "Apple ID is not configured. Run bash scripts/setup-resign.sh on the Mac."
+        print(f"distance-resign: {reason}")
+        write_status(settings.status, "failed", reason, now)
         return 0
     renewing = settings.renew.is_file()
     forced = settings.force.is_file() or renewing

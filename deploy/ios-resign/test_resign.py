@@ -1,4 +1,5 @@
 import json
+import os
 import plistlib
 import struct
 import tempfile
@@ -304,6 +305,26 @@ class PhoneReportTest(unittest.TestCase):
 
 
 class UpdateTriggerTest(unittest.TestCase):
+    def test_missing_apple_id_marks_the_update_failed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            status = Path(directory) / "status.json"
+            previous = {key: os.environ.get(key) for key in ("STATUS", "APPLE_ID", "APPLE_PASSWORD", "DEVICE_UDID")}
+            try:
+                os.environ["STATUS"] = str(status)
+                os.environ.pop("APPLE_ID", None)
+                os.environ.pop("APPLE_PASSWORD", None)
+                os.environ.pop("DEVICE_UDID", None)
+                self.assertEqual(resign.main([]), 0)
+            finally:
+                for key, value in previous.items():
+                    if value is None:
+                        os.environ.pop(key, None)
+                    else:
+                        os.environ[key] = value
+            payload = json.loads(status.read_text())
+            self.assertEqual(payload["action"], "failed")
+            self.assertIn("Apple ID", payload["reason"])
+
     def test_refuses_public_and_tailscale_peers(self):
         import trigger
 

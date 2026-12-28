@@ -56,7 +56,7 @@ Unlock the iPhone on the same Wi-Fi as the Mac. From this repo:
 bash scripts/setup-resign.sh
 ```
 
-The Mac reaches the Pi over SSH. A Pi sudo dialog appears once. If Distance is not yet configured, the script also asks for the Apple ID used by the free developer team. If Momentum is already resigning on that Pi, this installer reuses the existing anisette and netmuxd units.
+The Mac reaches the Pi over SSH. A Pi sudo dialog appears once. If Distance is not yet configured, the script asks for the Apple ID email, then the account password. If Momentum is already resigning on that Pi, this installer reuses the existing anisette and netmuxd units.
 
 The sync site is already on the Pi at `127.0.0.1:5151`. `https://distance.tssamuel.com` still needs a Cloudflare public hostname pointing at `http://127.0.0.1:80` if the hub tile does not open.
 

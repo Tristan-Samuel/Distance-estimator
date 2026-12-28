@@ -145,11 +145,12 @@ copy_to_pi "$WORK/"*.plist "${SCP_TARGET}:${REMOTE_WORK}/"
 pi sudo -n /usr/local/sbin/distance-resign-apply pairing "$REMOTE_WORK"
 
 READY=$(pi sudo -n /usr/local/sbin/distance-resign-apply configured)
-if [[ "$READY" != yes ]]; then
-  APPLE_ID=$(ask no "Apple ID for the free developer team" "")
+APPLE_ID_OK=$(pi sudo -n /usr/local/sbin/distance-resign-apply report | python3 -c 'import json,sys; print("yes" if "@" in (json.load(sys.stdin).get("apple_id") or "") else "no")')
+if [[ "$READY" != yes || "$APPLE_ID_OK" != yes ]]; then
+  APPLE_ID=$(ask no "Apple ID email for the free developer team" "")
   APPLE_PASSWORD=$(ask yes "Apple ID password (the account password, not an app-specific one)" "")
-  if [[ -z "$APPLE_ID" || -z "$APPLE_PASSWORD" ]]; then
-    echo "Apple ID and password are required once. They are stored only in /etc/distance-resign.env on the Pi." >&2
+  if [[ -z "$APPLE_ID" || -z "$APPLE_PASSWORD" || "$APPLE_ID" != *@* ]]; then
+    echo "An Apple ID email and password are required once. They are stored only in /etc/distance-resign.env on the Pi." >&2
     exit 1
   fi
   APPLE_ID="$APPLE_ID" APPLE_PASSWORD="$APPLE_PASSWORD" DEVICE_UDID="$UDID" \
