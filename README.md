@@ -16,13 +16,14 @@ xcodegen generate
 open DistanceEstimator.xcodeproj
 ```
 
-On the iPhone: enter the object height, allow Camera and Motion, then drag the yellow markers. Settings switches meters and feet, signs in, and runs **Update now**.
+On the iPhone: enter the object height, allow Camera and Motion, then drag the yellow markers. Pinch, or tap the zoom chip, to place them. That zoom does not change the calibrated frame. Settings switches meters and feet, signs in, and runs **Update now**.
 
 Distance is already on the paired iPhone as `com.tristansamuel.distance`. Open the **Distance** icon, allow Camera and Motion, tap **Set height**, and drag the markers. Cable install, first measurement, and the live tape check are in [deploy/ios-resign/SETUP.md](deploy/ios-resign/SETUP.md).
 
 ## What it does
 
 - Live camera estimate with draggable markers and an uncertainty band.
+- Pinch or tap the zoom chip to magnify the preview. The distance still uses the full camera frame.
 - Uses AVFoundation camera intrinsics when the session delivers them.
 - Calibration mode solves a focal length from a known height and a taped distance.
 - Manual similar-triangles calculator, including the two-angle form.

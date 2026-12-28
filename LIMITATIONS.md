@@ -22,7 +22,7 @@ The app does not invent a focal length from a marketing field-of-view number, an
 
 - The object is leaning, or the marks are not on the true top and bottom.
 - The phone is moving, or gravity has not settled.
-- Digital zoom, a different lens, or a cropped preview that does not match the buffer.
+- Lens zoom, a different lens, or a cropped capture that does not match the buffer. The pinch control only magnifies the preview. Markers are converted back to the full frame, so the saved focal length stays valid.
 - A wrong height, including mixing feet and meters.
 - A person who is not standing straight, or a door that is not fully in frame.
 - Close range, where a small pixel error becomes a large distance error. The uncertainty band grows as the angular span shrinks.
@@ -35,7 +35,7 @@ The similar-triangles form `D = f × H / h` assumes a level camera and the same 
 
 ## Calibration
 
-Calibration mode solves a focal length from a known height and a taped distance. Repeat it after changing lens, zoom, or resolution. Device intrinsics are preferred when AVFoundation supplies them.
+Calibration mode solves a focal length from a known height and a taped distance. Repeat it after changing lens or resolution. The preview loupe does not change that focal length. Device intrinsics are preferred when AVFoundation supplies them.
 
 ## Field checks
 

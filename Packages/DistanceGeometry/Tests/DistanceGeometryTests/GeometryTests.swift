@@ -108,6 +108,79 @@ final class GeometryTests: XCTestCase {
         XCTAssertTrue(Units.formatDistance(4, unit: .imperial).contains("ft"))
     }
 
+    func testViewZoomKeepsMarkerOnTheFullFrame() {
+        let viewWidth = 390.0
+        let viewHeight = 844.0
+        let fraction = 0.28
+        let full = PreviewMapping.markerPixel(
+            contentYFraction: fraction,
+            zoom: .identity,
+            viewWidth: viewWidth,
+            viewHeight: viewHeight,
+            bufferWidth: 1080,
+            bufferHeight: 1920
+        )
+        let zoomed = ViewZoom.identity.scaled(
+            by: 3,
+            aroundX: 200,
+            aroundY: 300,
+            viewWidth: viewWidth,
+            viewHeight: viewHeight
+        )
+        let magnified = PreviewMapping.markerPixel(
+            contentYFraction: fraction,
+            zoom: zoomed,
+            viewWidth: viewWidth,
+            viewHeight: viewHeight,
+            bufferWidth: 1080,
+            bufferHeight: 1920
+        )
+        XCTAssertEqual(magnified?.y ?? -1, full?.y ?? 0, accuracy: 1e-6)
+        let panned = ViewZoom(scale: 3, offsetX: 80, offsetY: -40)
+            .clamped(viewWidth: viewWidth, viewHeight: viewHeight)
+        let shifted = PreviewMapping.markerPixel(
+            contentYFraction: fraction,
+            zoom: panned,
+            viewWidth: viewWidth,
+            viewHeight: viewHeight,
+            bufferWidth: 1080,
+            bufferHeight: 1920
+        )
+        XCTAssertEqual(shifted?.y ?? -1, full?.y ?? 0, accuracy: 1e-6)
+        XCTAssertNotEqual(shifted?.x ?? 0, full?.x ?? 0, accuracy: 0.5)
+    }
+
+    func testViewZoomHoldsThePointUnderTheFingers() {
+        let viewWidth = 390.0
+        let viewHeight = 844.0
+        let start = ViewZoom(scale: 2, offsetX: 30, offsetY: -20)
+            .clamped(viewWidth: viewWidth, viewHeight: viewHeight)
+        let aroundX = 140.0
+        let aroundY = 260.0
+        let before = start.contentPoint(
+            viewX: aroundX,
+            viewY: aroundY,
+            viewWidth: viewWidth,
+            viewHeight: viewHeight
+        )
+        let next = start.scaled(
+            by: 1.8,
+            aroundX: aroundX,
+            aroundY: aroundY,
+            viewWidth: viewWidth,
+            viewHeight: viewHeight
+        )
+        let after = next.contentPoint(
+            viewX: aroundX,
+            viewY: aroundY,
+            viewWidth: viewWidth,
+            viewHeight: viewHeight
+        )
+        XCTAssertEqual(after.x, before.x, accuracy: 1e-6)
+        XCTAssertEqual(after.y, before.y, accuracy: 1e-6)
+        XCTAssertGreaterThan(next.scale, start.scale)
+    }
+
     func testPreviewMappingCenter() {
         let pixel = PreviewMapping.bufferPixel(
             viewX: 195, viewY: 422, viewWidth: 390, viewHeight: 844,

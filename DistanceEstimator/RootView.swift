@@ -30,6 +30,8 @@ struct RootView: View {
 
 struct MeasureView: View {
     @EnvironmentObject private var model: AppModel
+    @State private var pinchStart: ViewZoom?
+    @State private var panStart: ViewZoom?
 
     var body: some View {
         GeometryReader { geo in
@@ -38,26 +40,72 @@ struct MeasureView: View {
                     model.camera.viewSize = size
                     model.refreshEstimate()
                 }
-                .ignoresSafeArea()
+                .scaleEffect(CGFloat(model.zoom.scale), anchor: .center)
+                .offset(x: model.zoom.offsetX, y: model.zoom.offsetY)
+                .frame(width: geo.size.width, height: geo.size.height)
+                .clipped()
+
+                Color.clear
+                    .contentShape(Rectangle())
+                    .gesture(panGesture(in: geo.size))
 
                 MarkerOverlay()
 
                 VStack {
-                    topBar
+                    topBar(in: geo.size)
                     Spacer()
+                        .allowsHitTesting(false)
                     readout
                     bottomBar
                 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 12)
             }
+            .simultaneousGesture(magnifyGesture(in: geo.size))
             .onAppear { model.camera.viewSize = geo.size }
         }
         .background(Color.black)
         .statusBarHidden(true)
     }
 
-    private var topBar: some View {
+    private func magnifyGesture(in size: CGSize) -> some Gesture {
+        MagnifyGesture()
+            .onChanged { value in
+                if pinchStart == nil { pinchStart = model.zoom }
+                let start = pinchStart ?? .identity
+                model.zoom = start.scaled(
+                    by: Double(value.magnification),
+                    aroundX: Double(value.startLocation.x),
+                    aroundY: Double(value.startLocation.y),
+                    viewWidth: size.width,
+                    viewHeight: size.height
+                )
+                model.refreshEstimate()
+            }
+            .onEnded { _ in
+                pinchStart = nil
+            }
+    }
+
+    private func panGesture(in size: CGSize) -> some Gesture {
+        DragGesture(minimumDistance: 12)
+            .onChanged { value in
+                guard pinchStart == nil, model.zoom.scale > 1.01 else { return }
+                if panStart == nil { panStart = model.zoom }
+                let start = panStart ?? model.zoom
+                model.zoom = ViewZoom(
+                    scale: start.scale,
+                    offsetX: start.offsetX + Double(value.translation.width),
+                    offsetY: start.offsetY + Double(value.translation.height)
+                ).clamped(viewWidth: size.width, viewHeight: size.height)
+                model.refreshEstimate()
+            }
+            .onEnded { _ in
+                panStart = nil
+            }
+    }
+
+    private func topBar(in size: CGSize) -> some View {
         HStack {
             Button {
                 model.sheet = .height
@@ -69,6 +117,13 @@ struct MeasureView: View {
                     .background(.ultraThinMaterial, in: Capsule())
             }
             Spacer()
+            Button(model.zoom.label) {
+                model.cycleZoom(viewWidth: size.width, viewHeight: size.height)
+            }
+            .font(.headline)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .background(.ultraThinMaterial, in: Capsule())
             Button(model.unit == .metric ? "m" : "ft") {
                 model.setUnit(model.unit == .metric ? .imperial : .metric)
             }
@@ -151,7 +206,12 @@ struct MarkerOverlay: View {
     }
 
     private func marker(y: Binding<CGFloat>, label: String, size: CGSize) -> some View {
-        let position = y.wrappedValue * size.height
+        let displayed = model.zoom.viewPoint(
+            contentX: size.width / 2,
+            contentY: y.wrappedValue * size.height,
+            viewWidth: size.width,
+            viewHeight: size.height
+        )
         return ZStack {
             Rectangle()
                 .fill(Color.yellow)
@@ -172,11 +232,17 @@ struct MarkerOverlay: View {
         }
         .frame(width: size.width, height: 44)
         .contentShape(Rectangle())
-        .position(x: size.width / 2, y: position)
-        .gesture(
+        .position(x: size.width / 2, y: displayed.y)
+        .highPriorityGesture(
             DragGesture(coordinateSpace: .named("markers"))
                 .onChanged { value in
-                    y.wrappedValue = min(0.96, max(0.04, value.location.y / size.height))
+                    let content = model.zoom.contentPoint(
+                        viewX: value.location.x,
+                        viewY: value.location.y,
+                        viewWidth: size.width,
+                        viewHeight: size.height
+                    )
+                    y.wrappedValue = min(1, max(0, content.y / size.height))
                     model.refreshEstimate()
                 }
         )

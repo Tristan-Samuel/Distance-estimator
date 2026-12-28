@@ -9,6 +9,7 @@ final class AppModel: ObservableObject {
     @Published var heightText: String = ""
     @Published var topY: CGFloat = 0.28
     @Published var bottomY: CGFloat = 0.72
+    @Published var zoom = ViewZoom.identity
     @Published var estimate = DistanceEstimate(status: .missingHeight, message: "Enter the object's real height.")
     @Published var sheet: Sheet?
     @Published var measurements: [MeasurementRecord] = []
@@ -87,28 +88,59 @@ final class AppModel: ObservableObject {
         Task { await pushIfSignedIn() }
     }
 
-    func refreshEstimate() {
+    func cycleZoom(viewWidth: Double, viewHeight: Double) {
+        let next: Double
+        if zoom.scale < 1.5 {
+            next = 2
+        } else if zoom.scale < 3 {
+            next = 4
+        } else {
+            next = 1
+        }
+        if next <= 1.001 {
+            zoom = .identity
+        } else {
+            zoom = zoom.scaled(
+                by: next / zoom.scale,
+                aroundX: viewWidth / 2,
+                aroundY: viewHeight / 2,
+                viewWidth: viewWidth,
+                viewHeight: viewHeight
+            )
+        }
+        refreshEstimate()
+    }
+
+    func markerPixels() -> (top: Pixel, bottom: Pixel)? {
         let size = camera.viewSize
-        guard size.width > 1, size.height > 1 else { return }
         let buffer = camera.bufferSize
         guard
-            let top = PreviewMapping.bufferPixel(
-                viewX: size.width / 2,
-                viewY: Double(topY) * size.height,
+            let top = PreviewMapping.markerPixel(
+                contentYFraction: Double(topY),
+                zoom: zoom,
                 viewWidth: size.width,
                 viewHeight: size.height,
                 bufferWidth: buffer.width,
                 bufferHeight: buffer.height
             ),
-            let bottom = PreviewMapping.bufferPixel(
-                viewX: size.width / 2,
-                viewY: Double(bottomY) * size.height,
+            let bottom = PreviewMapping.markerPixel(
+                contentYFraction: Double(bottomY),
+                zoom: zoom,
                 viewWidth: size.width,
                 viewHeight: size.height,
                 bufferWidth: buffer.width,
                 bufferHeight: buffer.height
             )
-        else { return }
+        else { return nil }
+        return (top, bottom)
+    }
+
+    func refreshEstimate() {
+        let size = camera.viewSize
+        guard size.width > 1, size.height > 1 else { return }
+        guard let marks = markerPixels() else { return }
+        let top = marks.top
+        let bottom = marks.bottom
         estimate = DistanceEstimator.estimate(
             heightMeters: heightMeters,
             top: top,
@@ -136,27 +168,10 @@ final class AppModel: ObservableObject {
     }
 
     func saveCalibration(knownDistanceMeters: Double) {
-        let size = camera.viewSize
         let buffer = camera.bufferSize
-        guard
-            let height = heightMeters,
-            let top = PreviewMapping.bufferPixel(
-                viewX: size.width / 2,
-                viewY: Double(topY) * size.height,
-                viewWidth: size.width,
-                viewHeight: size.height,
-                bufferWidth: buffer.width,
-                bufferHeight: buffer.height
-            ),
-            let bottom = PreviewMapping.bufferPixel(
-                viewX: size.width / 2,
-                viewY: Double(bottomY) * size.height,
-                viewWidth: size.width,
-                viewHeight: size.height,
-                bufferWidth: buffer.width,
-                bufferHeight: buffer.height
-            )
-        else { return }
+        guard let height = heightMeters, let marks = markerPixels() else { return }
+        let top = marks.top
+        let bottom = marks.bottom
         let sample = CalibrationSample(
             knownHeightMeters: height,
             knownDistanceMeters: knownDistanceMeters,
